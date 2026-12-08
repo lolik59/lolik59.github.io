@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ВНорме — Личный кабинет</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>ВНорме</span>
+      </a>
+
+      <nav class="nav">
+        <a href="rations.html" class="nav-link">Рационы</a>
+        <a href="index.html" class="nav-link">Конструктор КБЖУ</a>
+        <a href="catalog.html" class="nav-link">Каталог блюд</a>
+        <a href="delivery.html" class="nav-link">О доставке</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="profile.html" class="header-btn active" title="Личный кабинет">
+          <span>👤</span>
+          <span>Профиль</span>
+        </a>
+        <a href="cart.html" class="header-btn" title="Корзина">
+          <span>🛒</span>
+          <span>Корзина</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Личный кабинет -->
+  <main class="main">
+    <div class="container">
+      <div class="page-header" style="text-align: center;">
+        <h1 class="page-title">Личный кабинет клиента</h1>
+        <p class="page-desc">Укажите контактные данные для быстрой доставки рационов и уведомлений от курьера.</p>
+      </div>
+
+      <div class="profile-box">
+        <form id="profile-form">
+          <div class="form-group">
+            <label class="form-label" for="fio">Фамилия Имя Отчество</label>
+            <input type="text" id="fio" class="form-input" placeholder="Иванов Иван Иванович" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">Номер телефона</label>
+            <input type="tel" id="phone" class="form-input" placeholder="+7 (999) 000-00-00" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="address">Адрес доставки</label>
+            <input type="text" id="address" class="form-input" placeholder="г. Москва, ул. Ленина, д. 10, кв. 25" required>
+          </div>
+
+          <button type="submit" class="save-btn">Сохранить данные</button>
+
+          <div id="save-alert" class="alert-success">
+            ✓ Данные успешно сохранены! Теперь при оформлении заказа они подставятся автоматически.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <p>будь ВНорме</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('profile-form');
+    const fioInput = document.getElementById('fio');
+    const phoneInput = document.getElementById('phone');
+    const addressInput = document.getElementById('address');
+    const alertBox = document.getElementById('save-alert');
+
+    // Загрузка сохранённых данных
+    const saved = JSON.parse(localStorage.getItem('vnorme_user_profile') || '{}');
+    if (saved.fio) fioInput.value = saved.fio;
+    if (saved.phone) phoneInput.value = saved.phone;
+    if (saved.address) addressInput.value = saved.address;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const profile = {
+        fio: fioInput.value.trim(),
+        phone: phoneInput.value.trim(),
+        address: addressInput.value.trim()
+      };
+      localStorage.setItem('vnorme_user_profile', JSON.stringify(profile));
+      alertBox.style.display = 'block';
+      setTimeout(() => {
+        alertBox.style.display = 'none';
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ВНорме — Конструктор КБЖУ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>ВНорме</span>
+      </a>
+
+      <nav class="nav">
+        <a href="rations.html" class="nav-link">Рационы</a>
+        <a href="index.html" class="nav-link active">Конструктор КБЖУ</a>
+        <a href="catalog.html" class="nav-link">Каталог блюд</a>
+        <a href="delivery.html" class="nav-link">О доставке</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="profile.html" class="header-btn" title="Личный кабинет">
+          <span>👤</span>
+          <span>Профиль</span>
+        </a>
+        <a href="cart.html" class="header-btn" title="Корзина">
+          <span>🛒</span>
+          <span>Корзина</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент: Конструктор -->
+  <main class="main">
+    <div class="container layout-constructor">
+
+      <!-- Сетка блюд -->
+      <section class="dishes-section">
+        <div class="column-titles">
+          <div class="col-title">Завтрак</div>
+          <div class="col-title">Обед</div>
+          <div class="col-title">Ужин</div>
+        </div>
+
+        <div class="dishes-grid-3">
+          <!-- Карточка 1 -->
+          <article class="dish-card selected" data-id="1" data-meal="Завтрак" data-name="Авокадо-тост с пашот" data-kcal="380" data-p="16" data-f="19" data-c="34" data-price="420" data-img="images/dish1.png">
+            <img src="images/dish1.png" alt="Авокадо-тост с пашот" class="dish-img">
+            <h3 class="dish-title">Авокадо-тост с пашот</h3>
+            <p class="dish-weight">240 г</p>
+            <p class="dish-kbju">КБЖУ: 380 ккал<br>(Б:16 Ж:19 У:34)</p>
+          </article>
+
+          <!-- Карточка 2 -->
+          <article class="dish-card selected" data-id="2" data-meal="Обед" data-name="Стейк лосося с киноа" data-kcal="560" data-p="42" data-f="22" data-c="46" data-price="580" data-img="images/dish2.png">
+            <img src="images/dish2.png" alt="Стейк лосося с киноа" class="dish-img">
+            <h3 class="dish-title">Стейк лосося с киноа</h3>
+            <p class="dish-weight">350 г</p>
+            <p class="dish-kbju">КБЖУ: 560 ккал<br>(Б:42 Ж:22 У:46)</p>
+          </article>
+
+          <!-- Карточка 3 -->
+          <article class="dish-card selected" data-id="3" data-meal="Ужин" data-name="Филе индейки с овощами" data-kcal="410" data-p="45" data-f="12" data-c="26" data-price="430" data-img="images/dish3.png">
+            <img src="images/dish3.png" alt="Филе индейки с овощами гриль" class="dish-img">
+            <h3 class="dish-title">Филе индейки с овощами гриль</h3>
+            <p class="dish-weight">310 г</p>
+            <p class="dish-kbju">КБЖУ: 410 ккал<br>(Б:45 Ж:12 У:26)</p>
+          </article>
+
+          <!-- Карточка 4 -->
+          <article class="dish-card" data-id="4" data-meal="Завтрак" data-name="Кето-сэндвич без хлеба" data-kcal="300" data-p="18" data-f="22" data-c="9" data-price="360" data-img="images/dish4.png">
+            <img src="images/dish4.png" alt="Кето-сэндвич без хлеба" class="dish-img">
+            <h3 class="dish-title">Кето-сэндвич без хлеба</h3>
+            <p class="dish-weight">320 г</p>
+            <p class="dish-kbju">КБЖУ: 300 ккал<br>(Б:18 Ж:22 У:9)</p>
+          </article>
+
+          <!-- Карточка 5 -->
+          <article class="dish-card" data-id="5" data-meal="Обед" data-name="Куриное филе с макаронами" data-kcal="450" data-p="34" data-f="8" data-c="48" data-price="390" data-img="images/dish5.png">
+            <img src="images/dish5.png" alt="Куриное филе с макаронами, брокколи и томатами черри" class="dish-img">
+            <h3 class="dish-title">Куриное филе с макаронами, брокколи и томатами черри</h3>
+            <p class="dish-weight">380 г</p>
+            <p class="dish-kbju">КБЖУ: 450 ккал<br>(Б:34 Ж:8 У:48)</p>
+          </article>
+
+          <!-- Карточка 6 -->
+          <article class="dish-card" data-id="6" data-meal="Ужин" data-name="Боул с курицей, картофелем и яйцом" data-kcal="630" data-p="57" data-f="22" data-c="48" data-price="470" data-img="images/dish6.png">
+            <img src="images/dish6.png" alt="Боул с курицей, картофелем и яйцом" class="dish-img">
+            <h3 class="dish-title">Боул с курицей, картофелем и яйцом</h3>
+            <p class="dish-weight">520 г</p>
+            <p class="dish-kbju">КБЖУ: 630 ккал<br>(Б:57 Ж:22 У:48)</p>
+          </article>
+
+          <!-- Карточка 7 -->
+          <article class="dish-card" data-id="7" data-meal="Завтрак" data-name="Фруктовая тарелка" data-kcal="160" data-p="2" data-f="1" data-c="33" data-price="280" data-img="images/dish7.png">
+            <img src="images/dish7.png" alt="Фруктовая тарелка" class="dish-img">
+            <h3 class="dish-title">Фруктовая тарелка</h3>
+            <p class="dish-weight">280 г</p>
+            <p class="dish-kbju">КБЖУ: 160 ккал<br>(Б:2.3 Ж:0.6 У:33)<br><span class="dish-note">(добавить можно: йогурт, мёд, сок лимона или сироп)</span></p>
+          </article>
+
+          <!-- Карточка 8 -->
+          <article class="dish-card" data-id="8" data-meal="Обед" data-name="Рис с креветками и брокколи" data-kcal="380" data-p="31" data-f="10" data-c="53" data-price="520" data-img="images/dish8.png">
+            <img src="images/dish8.png" alt="Рис с креветками и брокколи" class="dish-img">
+            <h3 class="dish-title">Рис с креветками и брокколи</h3>
+            <p class="dish-weight">380 г</p>
+            <p class="dish-kbju">КБЖУ: 380 ккал<br>(Б:31 Ж:10 У:53)</p>
+          </article>
+
+          <!-- Карточка 9 -->
+          <article class="dish-card" data-id="9" data-meal="Ужин" data-name="Лосось с картофелем и брокколи" data-kcal="640" data-p="48" data-f="30" data-c="32" data-price="610" data-img="images/dish9.png">
+            <img src="images/dish9.png" alt="Лосось с картофелем и брокколи" class="dish-img">
+            <h3 class="dish-title">Лосось с картофелем и брокколи</h3>
+            <p class="dish-weight">460 г</p>
+            <p class="dish-kbju">КБЖУ: 640 ккал<br>(Б:48 Ж:30 У:32)</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Правая панель рациона -->
+      <aside class="summary-card">
+        <div class="summary-top">
+          <h2>Ваш рацион на день</h2>
+          <p class="summary-status" id="summary-status">Выбрано 3 блюда - сбалансировано</p>
+        </div>
+
+        <div class="summary-metrics">
+          <p class="calories-text" id="calories-text">Калории: 1 350 / 1 700 ккал</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 79%;"></div>
+          </div>
+          <p class="macros-text" id="macros-text">Б: 103 г &nbsp; Ж: 53 г &nbsp; У: 106 г</p>
+        </div>
+
+        <hr class="summary-divider">
+
+        <ul class="selected-list" id="selected-list">
+          <li>✓ Завтрак: Авокадо-тост с пашот</li>
+          <li>✓ Обед: Стейк лосося с киноа</li>
+          <li>✓ Ужин: Филе индейки с овощами</li>
+        </ul>
+
+        <button class="order-btn" id="order-btn">Заказать рацион · 1 430 ₽</button>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <p>будь ВНорме</p>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.dish-card');
+    const statusEl = document.getElementById('summary-status');
+    const caloriesEl = document.getElementById('calories-text');
+    const fillEl = document.getElementById('progress-fill');
+    const macrosEl = document.getElementById('macros-text');
+    const listEl = document.getElementById('selected-list');
+    const orderBtn = document.getElementById('order-btn');
+
+    const TARGET_KCAL = 1700;
+
+    function updateSummary() {
+      const selected = document.querySelectorAll('.dish-card.selected');
+      let kcal = 0, p = 0, f = 0, c = 0, price = 0;
+      listEl.innerHTML = '';
+      const cartItems = [];
+
+      selected.forEach(card => {
+        const itemKcal = Number(card.dataset.kcal);
+        const itemP = Number(card.dataset.p);
+        const itemF = Number(card.dataset.f);
+        const itemC = Number(card.dataset.c);
+        const itemPrice = Number(card.dataset.price);
+
+        kcal += itemKcal;
+        p += itemP;
+        f += itemF;
+        c += itemC;
+        price += itemPrice;
+
+        const li = document.createElement('li');
+        li.textContent = `✓ ${card.dataset.meal}: ${card.dataset.name}`;
+        listEl.appendChild(li);
+
+        cartItems.push({
+          id: card.dataset.id,
+          name: card.dataset.name,
+          meal: card.dataset.meal,
+          price: itemPrice,
+          kcal: itemKcal,
+          img: card.dataset.img
+        });
+      });
+
+      const count = selected.length;
+      const balanceText = count >= 3 ? 'сбалансировано' : 'добавьте ещё блюда';
+      statusEl.textContent = `Выбрано ${count} блюд(а) - ${balanceText}`;
+      caloriesEl.textContent = `Калории: ${kcal.toLocaleString('ru-RU')} / ${TARGET_KCAL.toLocaleString('ru-RU')} ккал`;
+
+      const percent = Math.min(100, Math.round((kcal / TARGET_KCAL) * 100));
+      fillEl.style.width = percent + '%';
+
+      macrosEl.textContent = `Б: ${p} г   Ж: ${f} г   У: ${c} г`;
+      orderBtn.textContent = `Заказать рацион · ${price.toLocaleString('ru-RU')} ₽`;
+
+      localStorage.setItem('vnorme_selected_dishes', JSON.stringify(cartItems));
+      localStorage.setItem('vnorme_total_price', price);
+    }
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('selected');
+        updateSummary();
+      });
+    });
+
+    orderBtn.addEventListener('click', () => {
+      window.location.href = 'cart.html';
+    });
+
+    updateSummary();
+  </script>
+
+</body>
+</html>

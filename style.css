@@ -1,0 +1,789 @@
+/* Базовые сбросы и типографика */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #ebf4e8;
+  color: #1f291e;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Шапка сайта */
+.header {
+  background-color: #d6e4cf;
+  border-bottom: 1px solid #c2d5b8;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #161d15;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.3px;
+}
+
+.logo-icon {
+  font-size: 20px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #242e22;
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: #c5dca8;
+}
+
+.nav-link.active {
+  background-color: #b7db96;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #161d15;
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.4);
+  transition: all 0.2s ease;
+}
+
+.header-btn:hover {
+  background-color: #ffffff;
+}
+
+.header-btn.active {
+  background-color: #b7db96;
+  font-weight: 600;
+}
+
+/* Основной контейнер */
+.main {
+  flex: 1;
+  padding: 24px 24px 48px;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a2419;
+  margin-bottom: 6px;
+}
+
+.page-desc {
+  font-size: 15px;
+  color: #53634f;
+}
+
+/* ========================================================== */
+/* 1. СЕТКА БЛЮД (КОНСТРУКТОР И КАТАЛОГ)                      */
+/* ========================================================== */
+.layout-constructor {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+.layout-catalog {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  gap: 28px;
+  align-items: start;
+}
+
+.column-titles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #232c22;
+}
+
+.dishes-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.dishes-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.dish-card {
+  background-color: #b5d697;
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.dish-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dish-card.selected {
+  border-color: #7c0d31;
+}
+
+.dish-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.dish-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 4px;
+  color: #172115;
+}
+
+.dish-weight {
+  font-size: 13px;
+  color: #2b3928;
+  margin-bottom: 2px;
+}
+
+.dish-kbju {
+  font-size: 13px;
+  line-height: 1.3;
+  color: #1a2419;
+}
+
+.dish-note {
+  font-size: 12px;
+  color: #3b4e38;
+}
+
+.dish-footer-action {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dish-price {
+  font-weight: 700;
+  font-size: 15px;
+  color: #162014;
+}
+
+.dish-add-btn {
+  background-color: #8b0d36;
+  color: #ffffff;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.dish-add-btn:hover {
+  background-color: #a81745;
+}
+
+/* ========================================================== */
+/* 2. ПРАВАЯ ПАНЕЛЬ КОНСТРУКТОРА                              */
+/* ========================================================== */
+.summary-card {
+  background-color: #8b0d36;
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 24px 20px;
+  position: sticky;
+  top: 80px;
+  box-shadow: 0 8px 24px rgba(139, 13, 54, 0.25);
+}
+
+.summary-top {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.summary-top h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.summary-status {
+  font-size: 14px;
+  color: #f3d5de;
+}
+
+.summary-metrics {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.calories-text {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background-color: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #2ed12e;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.macros-text {
+  font-size: 14px;
+  color: #f8e1e8;
+}
+
+.summary-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  margin: 16px 0;
+}
+
+.selected-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.order-btn {
+  width: 100%;
+  background-color: #b5d697;
+  color: #172115;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.order-btn:hover {
+  background-color: #a4cb81;
+}
+
+.order-btn:active {
+  transform: scale(0.99);
+}
+
+/* ========================================================== */
+/* 3. БОКОВОЙ ФИЛЬТР (КАТАЛОГ)                                 */
+/* ========================================================== */
+.filter-card {
+  background-color: #b5d697;
+  border-radius: 18px;
+  padding: 22px 18px;
+  position: sticky;
+  top: 80px;
+}
+
+.filter-title {
+  font-size: 26px;
+  font-weight: 400;
+  color: #1a2419;
+  text-align: center;
+  margin-bottom: 24px;
+  font-family: inherit;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-btn {
+  background-color: #7c0d31;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.filter-btn:hover {
+  background-color: #9c1541;
+}
+
+.filter-btn.active {
+  background-color: #4a061c;
+  font-weight: 600;
+}
+
+/* ========================================================== */
+/* 4. СТРАНИЦА РАЦИОНОВ                                       */
+/* ========================================================== */
+.rations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.ration-card {
+  background-color: #ffffff;
+  border-radius: 18px;
+  border: 2px solid #b5d697;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ration-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.ration-badge {
+  background-color: #8b0d36;
+  color: #ffffff;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ration-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ration-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #172115;
+  margin-bottom: 8px;
+}
+
+.ration-kcal {
+  font-size: 16px;
+  font-weight: 600;
+  color: #8b0d36;
+  margin-bottom: 12px;
+}
+
+.ration-desc {
+  font-size: 14px;
+  color: #485945;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.ration-menu {
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #2f3e2b;
+  margin-bottom: 20px;
+  background-color: #ebf4e8;
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.ration-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid #e1edd9;
+}
+
+.ration-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #172115;
+}
+
+.ration-btn {
+  background-color: #b5d697;
+  color: #172115;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.ration-btn:hover {
+  background-color: #a2ca7f;
+}
+
+/* ========================================================== */
+/* 5. СТРАНИЦА О ДОСТАВКЕ                                     */
+/* ========================================================== */
+.delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.delivery-card {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  border-left: 5px solid #8b0d36;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.delivery-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.delivery-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #172115;
+}
+
+.delivery-card p {
+  font-size: 14px;
+  color: #485945;
+  line-height: 1.45;
+}
+
+.faq-box {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.faq-item {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ebf4e8;
+}
+
+.faq-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.faq-item h4 {
+  font-size: 16px;
+  color: #8b0d36;
+  margin-bottom: 6px;
+}
+
+.faq-item p {
+  font-size: 14px;
+  color: #3b4e38;
+  line-height: 1.4;
+}
+
+/* ========================================================== */
+/* 6. КОРЗИНА                                                 */
+/* ========================================================== */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 28px;
+  align-items: start;
+}
+
+.cart-items {
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #ebf4e8;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.cart-info {
+  flex: 1;
+}
+
+.cart-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cart-sub {
+  font-size: 13px;
+  color: #6a7c66;
+}
+
+.cart-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #c2d5b8;
+  background-color: #ebf4e8;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cart-price {
+  font-weight: 700;
+  font-size: 16px;
+  min-width: 80px;
+  text-align: right;
+}
+
+.cart-summary {
+  background-color: #8b0d36;
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.cart-summary h3 {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #f7dce5;
+}
+
+.summary-total {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  margin-top: 14px;
+}
+
+/* ========================================================== */
+/* 7. ЛИЧНЫЙ КАБИНЕТ                                          */
+/* ========================================================== */
+.profile-box {
+  max-width: 620px;
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #172115;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #c5d8bc;
+  background-color: #f7faf5;
+  font-size: 15px;
+  color: #162014;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.form-input:focus {
+  border-color: #8b0d36;
+  background-color: #ffffff;
+}
+
+.save-btn {
+  background-color: #8b0d36;
+  color: #ffffff;
+  border: none;
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.save-btn:hover {
+  background-color: #a81745;
+}
+
+.alert-success {
+  display: none;
+  background-color: #d6e8d4;
+  color: #274e13;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ========================================================== */
+/* ПОДВАЛ                                                     */
+/* ========================================================== */
+.footer {
+  background-color: #620826;
+  color: #ffffff;
+  text-align: center;
+  padding: 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================================== */
+/* АДАПТИВНОСТЬ                                               */
+/* ========================================================== */
+@media (max-width: 1024px) {
+  .layout-constructor,
+  .layout-catalog,
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+  .summary-card,
+  .filter-card {
+    position: static;
+  }
+  .dishes-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .column-titles {
+    display: none;
+  }
+  .dishes-grid-3,
+  .dishes-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .header-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav {
+    justify-content: center;
+  }
+  .header-actions {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ВНорме — Готовые рационы питания</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>ВНорме</span>
+      </a>
+
+      <nav class="nav">
+        <a href="rations.html" class="nav-link active">Рационы</a>
+        <a href="index.html" class="nav-link">Конструктор КБЖУ</a>
+        <a href="catalog.html" class="nav-link">Каталог блюд</a>
+        <a href="delivery.html" class="nav-link">О доставке</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="profile.html" class="header-btn" title="Личный кабинет">
+          <span>👤</span>
+          <span>Профиль</span>
+        </a>
+        <a href="cart.html" class="header-btn" title="Корзина">
+          <span>🛒</span>
+          <span>Корзина</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Контент: Рационы -->
+  <main class="main">
+    <div class="container">
+      <div class="page-header">
+        <h1 class="page-title">Готовые рационы здорового питания</h1>
+        <p class="page-desc">Сбалансированное меню на каждый день от нутрициологов. Доставляем свежим каждое утро.</p>
+      </div>
+
+      <div class="rations-grid">
+
+        <!-- Рацион 1 -->
+        <article class="ration-card">
+          <div class="ration-badge">Похудение и сушка</div>
+          <div class="ration-body">
+            <h3 class="ration-name">Light & Slim</h3>
+            <p class="ration-kcal">1 200 – 1 300 ккал/день</p>
+            <p class="ration-desc">Идеальный вариант для плавного снижения веса без голода. Богатый клетчаткой и белком рацион.</p>
+            <ul class="ration-menu">
+              <li>🍳 Завтрак: Авокадо-тост с пашот</li>
+              <li>🥗 Обед: Куриное филе с брокколи и томатами</li>
+              <li>🍲 Ужин: Филе индейки с овощами гриль</li>
+              <li>🍓 Перекус: Фруктовая тарелка</li>
+            </ul>
+            <div class="ration-footer">
+              <span class="ration-price">1 390 ₽ / день</span>
+              <button class="ration-btn" onclick="selectRation('Light & Slim (1200 ккал)', 1390, 'images/dish1.png')">Выбрать</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Рацион 2 -->
+        <article class="ration-card">
+          <div class="ration-badge" style="background-color: #2e7d32;">Хит сезона</div>
+          <div class="ration-body">
+            <h3 class="ration-name">Баланс & Форма</h3>
+            <p class="ration-kcal">1 700 ккал/день</p>
+            <p class="ration-desc">Оптимальное сочетание сложных углеводов, полезных жиров и белка для поддержания энергии и тонуса.</p>
+            <ul class="ration-menu">
+              <li>🍳 Завтрак: Авокадо-тост с яйцом пашот</li>
+              <li>🐟 Обед: Стейк лосося с киноа</li>
+              <li>🥩 Ужин: Филе индейки с овощами на гриле</li>
+              <li>🥞 Десерт: Сырники со сгущенкой и ягодами</li>
+            </ul>
+            <div class="ration-footer">
+              <span class="ration-price">1 430 ₽ / день</span>
+              <button class="ration-btn" onclick="selectRation('Баланс & Форма (1700 ккал)', 1430, 'images/dish2.png')">Выбрать</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Рацион 3 -->
+        <article class="ration-card">
+          <div class="ration-badge" style="background-color: #d97706;">Спорт & Набор</div>
+          <div class="ration-body">
+            <h3 class="ration-name">Power & Sport</h3>
+            <p class="ration-kcal">2 200 – 2 400 ккал/день</p>
+            <p class="ration-desc">Повышенное содержание белка для активных тренировок, восстановления мышц и набора сухой массы.</p>
+            <ul class="ration-menu">
+              <li>🍳 Завтрак: Сырники + кето-сэндвич</li>
+              <li>🍗 Обед: Боул с курицей, картофелем и яйцом</li>
+              <li>🍤 Полдник: Рис с креветками и брокколи</li>
+              <li>🐟 Ужин: Лосось с картофелем</li>
+            </ul>
+            <div class="ration-footer">
+              <span class="ration-price">1 850 ₽ / день</span>
+              <button class="ration-btn" onclick="selectRation('Power & Sport (2200 ккал)', 1850, 'images/dish6.png')">Выбрать</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Рацион 4 -->
+        <article class="ration-card">
+          <div class="ration-badge" style="background-color: #6d28d9;">Без сахара</div>
+          <div class="ration-body">
+            <h3 class="ration-name">Кето & Low-Carb</h3>
+            <p class="ration-kcal">1 600 ккал/день</p>
+            <p class="ration-desc">Минимум углеводов и максимум полезных ненасыщенных жиров для быстрого входа в состояние кетоза.</p>
+            <ul class="ration-menu">
+              <li>🥪 Завтрак: Кето-сэндвич без хлеба</li>
+              <li>🥗 Обед: Поке с лососем и авокадо</li>
+              <li>🥩 Ужин: Филе индейки с зелёными овощами</li>
+              <li>🥑 Перекус: Авокадо с орехами и семенами</li>
+            </ul>
+            <div class="ration-footer">
+              <span class="ration-price">1 650 ₽ / день</span>
+              <button class="ration-btn" onclick="selectRation('Кето & Low-Carb (1600 ккал)', 1650, 'images/dish4.png')">Выбрать</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <p>будь ВНорме</p>
+  </footer>
+
+  <script>
+    function selectRation(name, price, img) {
+      let cart = JSON.parse(localStorage.getItem('vnorme_cart_items') || '[]');
+      cart.push({
+        name: 'Рацион: ' + name,
+        price: price,
+        img: img,
+        count: 1
+      });
+      localStorage.setItem('vnorme_cart_items', JSON.stringify(cart));
+      window.location.href = 'cart.html';
+    }
+  </script>
+
+</body>
+</html>

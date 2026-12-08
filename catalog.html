@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ВНорме — Каталог блюд</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🌿</span>
+        <span>ВНорме</span>
+      </a>
+
+      <nav class="nav">
+        <a href="rations.html" class="nav-link">Рационы</a>
+        <a href="index.html" class="nav-link">Конструктор КБЖУ</a>
+        <a href="catalog.html" class="nav-link active">Каталог блюд</a>
+        <a href="delivery.html" class="nav-link">О доставке</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="profile.html" class="header-btn" title="Личный кабинет">
+          <span>👤</span>
+          <span>Профиль</span>
+        </a>
+        <a href="cart.html" class="header-btn" title="Корзина">
+          <span>🛒</span>
+          <span>Корзина</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Каталог блюд -->
+  <main class="main">
+    <div class="container layout-catalog">
+
+      <!-- Сетка блюд (4 колонки) -->
+      <section class="catalog-content">
+        <div class="dishes-grid-4" id="catalog-grid">
+
+          <!-- 1. Авокадо-тост -->
+          <article class="dish-card" data-category="breakfast" data-name="Авокадо-тост с пашот" data-price="420" data-img="images/dish1.png">
+            <img src="images/dish1.png" alt="Авокадо-тост с пашот" class="dish-img">
+            <h3 class="dish-title">Авокадо-тост с пашот</h3>
+            <p class="dish-weight">240 г</p>
+            <p class="dish-kbju">КБЖУ: 380 ккал<br>(Б:16 Ж:19 У:34)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">420 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 2. Стейк лосося -->
+          <article class="dish-card" data-category="lunch" data-name="Стейк лосося с киноа" data-price="580" data-img="images/dish2.png">
+            <img src="images/dish2.png" alt="Стейк лосося с киноа" class="dish-img">
+            <h3 class="dish-title">Стейк лосося с киноа</h3>
+            <p class="dish-weight">350 г</p>
+            <p class="dish-kbju">КБЖУ: 560 ккал<br>(Б:42 Ж:22 У:46)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">580 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 3. Филе индейки -->
+          <article class="dish-card" data-category="dinner" data-name="Филе индейки с овощами гриль" data-price="430" data-img="images/dish3.png">
+            <img src="images/dish3.png" alt="Филе индейки с овощами гриль" class="dish-img">
+            <h3 class="dish-title">Филе индейки с овощами гриль</h3>
+            <p class="dish-weight">310 г</p>
+            <p class="dish-kbju">КБЖУ: 410 ккал<br>(Б:45 Ж:12 У:26)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">430 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 4. Сливочный паста-салат -->
+          <article class="dish-card" data-category="bowls" data-name="Сливочный паста-салат" data-price="360" data-img="images/dish10.png">
+            <img src="images/dish10.png" alt="Сливочный паста-салат" class="dish-img">
+            <h3 class="dish-title">Сливочный паста-салат</h3>
+            <p class="dish-weight">220 г</p>
+            <p class="dish-kbju">КБЖУ: 320 ккал<br>(Б:7 Ж:18 У:32)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">360 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 5. Кето-сэндвич -->
+          <article class="dish-card" data-category="breakfast snacks" data-name="Кето-сэндвич без хлеба" data-price="360" data-img="images/dish4.png">
+            <img src="images/dish4.png" alt="Кето-сэндвич без хлеба" class="dish-img">
+            <h3 class="dish-title">Кето-сэндвич без хлеба</h3>
+            <p class="dish-weight">320 г</p>
+            <p class="dish-kbju">КБЖУ: 300 ккал<br>(Б:18 Ж:22 У:9)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">360 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 6. Куриное филе с макаронами -->
+          <article class="dish-card" data-category="lunch" data-name="Куриное филе с макаронами" data-price="390" data-img="images/dish5.png">
+            <img src="images/dish5.png" alt="Куриное филе с макаронами" class="dish-img">
+            <h3 class="dish-title">Куриное филе с макаронами, брокколи и томатами</h3>
+            <p class="dish-weight">380 г</p>
+            <p class="dish-kbju">КБЖУ: 450 ккал<br>(Б:34 Ж:8 У:48)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">390 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 7. Боул с курицей -->
+          <article class="dish-card" data-category="bowls dinner" data-name="Боул с курицей и яйцом" data-price="470" data-img="images/dish6.png">
+            <img src="images/dish6.png" alt="Боул с курицей и яйцом" class="dish-img">
+            <h3 class="dish-title">Боул с курицей, картофелем и яйцом</h3>
+            <p class="dish-weight">520 г</p>
+            <p class="dish-kbju">КБЖУ: 630 ккал<br>(Б:57 Ж:22 У:48)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">470 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 8. Поке с лососем -->
+          <article class="dish-card" data-category="bowls" data-name="Поке с лососем" data-price="550" data-img="images/dish11.png">
+            <img src="images/dish11.png" alt="Поке с лососем" class="dish-img">
+            <h3 class="dish-title">Поке с лососем</h3>
+            <p class="dish-weight">260 г</p>
+            <p class="dish-kbju">КБЖУ: 260 ккал<br>(Б:8 Ж:13 У:29)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">550 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 9. Фруктовая тарелка -->
+          <article class="dish-card" data-category="desserts snacks" data-name="Фруктовая тарелка" data-price="280" data-img="images/dish7.png">
+            <img src="images/dish7.png" alt="Фруктовая тарелка" class="dish-img">
+            <h3 class="dish-title">Фруктовая тарелка</h3>
+            <p class="dish-weight">280 г</p>
+            <p class="dish-kbju">КБЖУ: 160 ккал<br>(Б:2.3 Ж:0.6 У:33)<br><span class="dish-note">(йогурт, мед, сироп)</span></p>
+            <div class="dish-footer-action">
+              <span class="dish-price">280 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 10. Рис с креветками -->
+          <article class="dish-card" data-category="lunch dinner" data-name="Рис с креветками и брокколи" data-price="520" data-img="images/dish8.png">
+            <img src="images/dish8.png" alt="Рис с креветками и брокколи" class="dish-img">
+            <h3 class="dish-title">Рис с креветками и брокколи</h3>
+            <p class="dish-weight">380 г</p>
+            <p class="dish-kbju">КБЖУ: 380 ккал<br>(Б:31 Ж:10 У:53)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">520 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 11. Лосось с картофелем -->
+          <article class="dish-card" data-category="dinner lunch" data-name="Лосось с картофелем и брокколи" data-price="610" data-img="images/dish9.png">
+            <img src="images/dish9.png" alt="Лосось с картофелем и брокколи" class="dish-img">
+            <h3 class="dish-title">Лосось с картофелем и брокколи</h3>
+            <p class="dish-weight">460 г</p>
+            <p class="dish-kbju">КБЖУ: 640 ккал<br>(Б:48 Ж:30 У:32)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">610 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+          <!-- 12. Сырники со сгущенкой -->
+          <article class="dish-card" data-category="breakfast desserts" data-name="Сырники со сгущенкой и голубикой" data-price="340" data-img="images/dish12.png">
+            <img src="images/dish12.png" alt="Сырники со сгущенкой и голубикой" class="dish-img">
+            <h3 class="dish-title">Сырники со сгущенкой и голубикой</h3>
+            <p class="dish-weight">120 г</p>
+            <p class="dish-kbju">КБЖУ: 260 ккал<br>(Б:20 Ж:12 У:45)</p>
+            <div class="dish-footer-action">
+              <span class="dish-price">340 ₽</span>
+              <button class="dish-add-btn" onclick="addToCart(this)">В корзину</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Боковая панель: Фильтр как на макете -->
+      <aside class="filter-card">
+        <h2 class="filter-title">фильтр</h2>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">все блюда</button>
+          <button class="filter-btn" data-filter="breakfast">завтраки</button>
+          <button class="filter-btn" data-filter="lunch">обеды</button>
+          <button class="filter-btn" data-filter="bowls">салаты и боулы</button>
+          <button class="filter-btn" data-filter="snacks">перекусы</button>
+          <button class="filter-btn" data-filter="desserts">напитки десерты</button>
+          <button class="filter-btn" data-filter="dinner">ужины</button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <p>будь ВНорме</p>
+  </footer>
+
+  <script>
+    // Фильтрация блюд по категориям
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('#catalog-grid .dish-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        items.forEach(item => {
+          if (filter === 'all' || item.dataset.category.includes(filter)) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Добавление отдельного блюда в корзину
+    function addToCart(btn) {
+      const card = btn.closest('.dish-card');
+      const item = {
+        name: card.dataset.name,
+        price: Number(card.dataset.price),
+        img: card.dataset.img,
+        count: 1
+      };
+
+      let cart = JSON.parse(localStorage.getItem('vnorme_cart_items') || '[]');
+      const exist = cart.find(i => i.name === item.name);
+      if (exist) {
+        exist.count = (exist.count || 1) + 1;
+      } else {
+        cart.push(item);
+      }
+      localStorage.setItem('vnorme_cart_items', JSON.stringify(cart));
+
+      btn.textContent = 'Добавлено ✓';
+      btn.style.backgroundColor = '#2e7d32';
+      setTimeout(() => {
+        btn.textContent = 'В корзину';
+        btn.style.backgroundColor = '#8b0d36';
+      }, 1200);
+    }
+  </script>
+
+</body>
+</html>
